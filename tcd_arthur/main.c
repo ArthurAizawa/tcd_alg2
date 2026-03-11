@@ -19,7 +19,8 @@ int main()
     int tam;
     int quantidade;
     
-    do {
+    do 
+    {
         printf("\n========= MENU PRINCIPAL =========\n");
         printf("1. Carregar arquivo de dados\n");
         printf("2. Buscar elemento (linear ou binaria)\n");
@@ -92,6 +93,7 @@ int main()
                     int subopc;
                     scanf("%d", &subopc);
 
+                    //tem que fazer verificacao para saber se o arquivo ja foi ordenado e salvado para nao estourar o buffer
                     switch (subopc)
                         {
                         
@@ -196,9 +198,23 @@ int main()
                         break;
                         }
                         case 6:
-                            printf("Ok");
-                            //extra(); // funcao extra a ser escolhida
-                            break;    
+                           
+                            extra(numeros, 0, tam-1);
+
+                            printf("Deseja salvar arquivo ordenado? (s/n)");
+                            char salvar;
+                            scanf(" %c", &salvar);
+
+                            if(salvar == 's' || salvar == 'S')
+                            {
+                                char novoArquivo[200];
+
+                                gerarNomeAlgoritmo(path, "_introsort", novoArquivo);
+                                salvarArquivo(novoArquivo, numeros, tam);
+                            }
+
+                            break;
+
                         
                         
                         default:

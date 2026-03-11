@@ -344,35 +344,92 @@ void QuickSort(int vet[], int inicio, int fim)
 
 int Particiona(int vet[], int inicio, int fim)
 {
-    int esq, dir, pivo, aux;
-    esq = inicio;
-    dir = fim;
+    int esq, dir, pivo;
+    int meio = (inicio + fim) / 2;
+
+    // mediana de 3
+    if(vet[inicio] > vet[meio])
+        troca(&vet[inicio], &vet[meio]);
+
+    if(vet[inicio] > vet[fim])
+        troca(&vet[inicio], &vet[fim]);
+
+    if(vet[meio] > vet[fim])
+        troca(&vet[meio], &vet[fim]);
+
+    // coloca a mediana como pivô
+    troca(&vet[inicio], &vet[meio]);
+
     pivo = vet[inicio];
-    
-    while (esq < dir)
+
+    esq = inicio + 1;
+    dir = fim;
+
+    while(esq <= dir)
     {
-        // esq anda para a direita
         while(esq <= fim && vet[esq] <= pivo)
-        {
             esq++;
-        }
 
-        // dir retrocede a posicao para esquerda
-        while(dir > inicio && vet[dir] > pivo)
-        {
+        while(vet[dir] > pivo)
             dir--;
-        }
 
-        // troca o elemento da esquerda com o elemento da direita
-        if (esq < dir)
-        {
+        if(esq < dir)
             troca(&vet[esq], &vet[dir]);
-        }
     }
 
     vet[inicio] = vet[dir];
     vet[dir] = pivo;
+
     return dir;
+}
+
+void extra(int vet[], int inicio, int fim)
+{
+    for(int i = inicio + 1; i <= fim; i++)
+    {
+        int key = vet[i];
+        int j = i - 1;
+
+        while(j >= inicio && vet[j] > key)
+        {
+            vet[j + 1] = vet[j];
+            j--;
+        }
+
+        vet[j + 1] = key;
+    }
+}
+void heapify(int vet[], int n, int i, int offset)
+{
+    int maior = i;
+    int left = 2*i + 1;
+    int right = 2*i + 2;
+
+    if(left < n && vet[offset + left] > vet[offset + maior])
+        maior = left;
+
+    if(right < n && vet[offset + right] > vet[offset + maior])
+        maior = right;
+
+    if(maior != i)
+    {
+        troca(&vet[offset + i], &vet[offset + maior]);
+        heapify(vet, n, maior, offset);
+    }
+}
+
+void HeapSortRange(int vet[], int inicio, int fim)
+{
+    int n = fim - inicio + 1;
+
+    for(int i = n/2 -1; i >= 0; i--)
+        heapify(vet, n, i, inicio);
+
+    for(int i = n-1; i > 0; i--)
+    {
+        troca(&vet[inicio], &vet[inicio + i]);
+        heapify(vet, i, 0, inicio);
+    }
 }
 
 void troca(int *a, int *b)

@@ -12,5 +12,8 @@ void MergeSort(int vet[], int inicio, int fim);
 void Merge(int vet[], int inicio, int meio, int fim);
 void QuickSort(int vet[], int inicio, int fim);
 int Particiona(int vet[], int inicio, int fim);
+void extra(int vet[], int inicio, int fim);
+void HeapSortRange(int vet[], int inicio, int fim);
+void heapify(int vet[], int n, int i, int offset);
 void troca(int *a, int *b);
 //void gerarLog(int );
