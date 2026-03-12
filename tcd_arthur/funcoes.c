@@ -77,7 +77,7 @@ int buscaBinaria(int vet[], int n, int x)
     {
         meio = (i+j)/2;
         if( x == vet[meio]){
-            return meio;
+            return meio + 1;
         }
         if(x > vet[meio]){
             i = meio + 1;
@@ -366,4 +366,5 @@ void troca(int *a, int *b)
     aux = *a;
     *a = *b;  
     *b = aux;
+
 }
