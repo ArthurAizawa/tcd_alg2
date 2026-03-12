@@ -99,6 +99,9 @@ gcc -o main main.c funcoes.c
 O programa utiliza a API do Windows:
 <b>QueryPerformanceCounter()</b>
 para medir o tempo de execução dos algoritmos.
+  <p align="center">
+<img width="348" height="220" alt="log" src="https://github.com/user-attachments/assets/c59c3dd8-15f6-4b9f-b842-928660e771b4" />
+</p>
 </p>
 
 <hr>
