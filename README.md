@@ -58,7 +58,7 @@ Projeto desenvolvido para a disciplina de <b>Algoritmos II</b>.
 </tr>
 
 <tr>
-<td>Extra (Introsort)</td>
+<td>Extra (Counting Sort)</td>
 <td>O(n log n)</td>
 <td>O(n log n)</td>
 </tr>
