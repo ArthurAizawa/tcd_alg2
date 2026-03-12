@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
 #include "funcoes.h"
 
 /*
@@ -148,13 +149,14 @@ int main()
                 printf("3. Selection Sort\n");
                 printf("4. Merge Sort\n");
                 printf("5. Quick Sort\n");
-                printf("6. Introspection Sort\n");
+                printf("6. CountingSort\n");
 
                 int subopc;
                 scanf("%d", &subopc);
 
                 double soma = 0;
                 char salvar;
+                
 
                 /*
                 O algoritmo é executado 100 vezes para calcular
@@ -198,8 +200,8 @@ int main()
                             break;
 
                         case 6:
-                            introSort(copia, 0, tam-1);
-                            strcpy(algoritmo, "Introsort");
+                            CountingSort(copia, tam);
+                            strcpy(algoritmo, "Couting Sort");
                             break;
 
                         default:
@@ -306,7 +308,7 @@ int main()
                 }
                 if(subopc == 6)
                 { 
-                    introSort(numeros, 0, tam-1);
+                    CountingSort(numeros, tam);
                     printf("Deseja salvar arquivo ordenado? (s/n)");
                             
                     scanf(" %c", &salvar);
@@ -315,7 +317,7 @@ int main()
                     {
                         char novoArquivo[200];
 
-                        gerarNomeAlgoritmo(path, "intro_sort", novoArquivo);
+                        gerarNomeAlgoritmo(path, "couting_sort", novoArquivo);
                         salvarArquivo(novoArquivo, numeros, tam);
                     }
 

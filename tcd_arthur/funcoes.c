@@ -269,13 +269,14 @@ void Merge(int vet[], int inicio, int meio, int fim)
 
 void QuickSort(int vet[], int inicio, int fim)
 {
-    // sleciona o pivo e retorna a função quickc
     int pivo;
-    if (fim < inicio)
+
+    if (inicio < fim)
     {
         pivo = Particiona(vet, inicio, fim);
-        QuickSort(vet, inicio, pivo -1);
-        QuickSort(vet, pivo+1, fim );        
+
+        QuickSort(vet, inicio, pivo - 1);
+        QuickSort(vet, pivo + 1, fim);
     }
 }
 
@@ -320,92 +321,43 @@ int Particiona(int vet[], int inicio, int fim)
     return dir;
 }
 
-
-void introSort(int vet[], int inicio, int fim)
+void CountingSort(int vet[], int n)
 {
-    // percorre o vetor começando do segundo elemento da partição
-    // porque o primeiro elemento sozinho já está "ordenado"
-    for(int i = inicio + 1; i <= fim; i++)
+    int max = vet[0];
+    int min = vet[0];
+
+    // encontra maior e menor valor
+    for(int i = 1; i < n; i++)
     {
-        // guarda o valor atual que será inserido na posição correta
-        int key = vet[i];
+        if(vet[i] > max)
+            max = vet[i];
 
-        // j começa no elemento anterior ao atual
-        int j = i - 1;
+        if(vet[i] < min)
+            min = vet[i];
+    }
 
-        // enquanto j ainda está dentro da partição
-        // e o valor na posição j for maior que o valor a ser inserido
-        while(j >= inicio && vet[j] > key)
+    int range = max - min + 1;
+
+    // cria vetor de contagem
+    int *count = calloc(range, sizeof(int));
+
+    // conta as ocorrências
+    for(int i = 0; i < n; i++)
+        count[vet[i] - min]++;
+
+    // reconstrói o vetor ordenado
+    int index = 0;
+
+    for(int i = 0; i < range; i++)
+    {
+        while(count[i] > 0)
         {
-            // desloca o elemento para a direita
-            vet[j + 1] = vet[j];
-
-            // move j uma posição para trás
-            j--;
+            vet[index++] = i + min;
+            count[i]--;
         }
-
-        // coloca o valor guardado (key) na posição correta
-        vet[j + 1] = key;
     }
-}
 
-void heapify(int vet[], int n, int i, int offset)
-{
-    // Assume inicialmente que o maior elemento é o próprio nó atual
-    int maior = i;
-
-    // Calcula a posição do filho esquerdo no heap
-    int left = 2*i + 1;
-
-    // Calcula a posição do filho direito no heap
-    int right = 2*i + 2;
-
-    // Verifica se o filho esquerdo existe dentro do heap (left < n)
-    // e se o valor dele é maior que o valor do nó atual
-    if(left < n && vet[offset + left] > vet[offset + maior])
-        maior = left;
-
-    // Verifica se o filho direito existe dentro do heap
-    // e se ele é maior que o maior valor encontrado até agora
-    if(right < n && vet[offset + right] > vet[offset + maior])
-        maior = right;
-
-    // Se o maior elemento não for o nó atual,
-    // significa que a propriedade de heap foi violada
-    if(maior != i)
-    {
-        // Troca o elemento atual com o maior filho
-        troca(&vet[offset + i], &vet[offset + maior]);
-
-        // Chama heapify novamente para garantir que
-        // a subárvore abaixo continue obedecendo a propriedade de heap
-        heapify(vet, n, maior, offset);
-    }
-}
-
-void HeapSortRange(int vet[], int inicio, int fim)
-{
-    // calcula quantos elementos existem na parte do vetor
-    int n = fim - inicio + 1;
-
-    // PRIMEIRA ETAPA: construir o heap máximo
-    // começamos do último nó que tem filhos
-    // n/2 - 1 é o último nó interno da árvore
-    for(int i = n/2 -1; i >= 0; i--)
-        heapify(vet, n, i, inicio);
-
-    // SEGUNDA ETAPA: ordenar o vetor
-    // move o maior elemento (raiz do heap) para o final
-    for(int i = n-1; i > 0; i--)
-    {
-        // troca o primeiro elemento do heap (maior valor)
-        // com o último elemento da parte ainda não ordenada
-        troca(&vet[inicio], &vet[inicio + i]);
-
-        // reorganiza o heap ignorando o último elemento
-        // (que já está na posição correta)
-        heapify(vet, i, 0, inicio);
-    }
+    free(count);
 }
 
 void troca(int *a, int *b)
