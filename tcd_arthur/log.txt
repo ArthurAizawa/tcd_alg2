@@ -1,0 +1,12 @@
+Algoritmo: Merge Sort
+Tempo medio (100 execucoes): 0.365082 ms
+--------------------------------
+Algoritmo: Bubble Sort
+Tempo medio (100 execucoes): 0.004306 ms
+--------------------------------
+Algoritmo: Selection Sort
+Tempo medio (100 execucoes): 1.721566 ms
+--------------------------------
+Algoritmo: Introsort
+Tempo medio (100 execucoes): 1.093845 ms
+--------------------------------
